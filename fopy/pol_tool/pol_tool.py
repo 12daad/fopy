@@ -1,18 +1,21 @@
 from typing import Final
+
 import numpy as np
+
 from numpy.typing import NDArray
 
 JONES_VEC_DIM: Final = 2
 STOKES_VEC_DIM: Final = 4
-type Mat = np.ndarray
-JonesVec = tuple[Mat, Mat]
-StokesVec = tuple[Mat, Mat, Mat, Mat]
+type Mat = NDArray
+type JonesVec = tuple[Mat, Mat]
+type StokesVec = tuple[Mat, Mat, Mat, Mat]
 
 
 def _vec_dim_check(*vec: Mat, specified_dim: int = None) -> None:
     if specified_dim is None:
         assert len(vec) == JONES_VEC_DIM or len(vec) == STOKES_VEC_DIM, \
-            f"Input vector must be {JONES_VEC_DIM}(Jones Vector) or {STOKES_VEC_DIM}(Stokes Vector) dimensional, but {len(vec)}"
+            f"Input vector must be {JONES_VEC_DIM}(Jones Vector) " \
+            f"or {STOKES_VEC_DIM}(Stokes Vector) dimensional, but {len(vec)}"
     else:
         assert len(vec) == specified_dim, \
             f"Input vector must be {specified_dim} dimensional, but {len(vec)}"

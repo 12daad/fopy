@@ -8,3 +8,5 @@ from .pol_tool import  (
     pass_jones,
 )
 
+from .poincare_sphere import PSphere
+

@@ -1,2 +1,2 @@
 
-import pol_tool
+from . import pol_tool

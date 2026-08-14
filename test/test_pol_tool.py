@@ -1,8 +1,7 @@
 import unittest
 import numpy as np
 from numpy.testing import assert_array_almost_equal, assert_array_equal
-from fopy.pol_tool.pol_tool import *  # 假设你的代码在 polarization.py 中
-
+from fopy.pol_tool.pol_tool import *
 
 class TestJonesStokesConversion(unittest.TestCase):
     """测试琼斯矢量和斯托克斯矢量之间的转换"""
@@ -429,7 +428,6 @@ class TestNumericalStability(unittest.TestCase):
         # 应该返回合理的值
         self.assertFalse(np.isnan(dolp_val))
         self.assertFalse(np.isnan(dop_val))
-
 
 if __name__ == '__main__':
     unittest.main()
